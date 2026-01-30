@@ -1,0 +1,103 @@
+{
+  "version": "16.0.0",
+  "currentVersion": "15.5.11",
+  "estimatedTime": "15-20 minutes",
+  "complexity": "medium",
+  "breakingChangesCount": 12,
+  "filesAffected": 23,
+  "steps": [
+    {
+      "type": "dependency",
+      "description": "Update Next.js and React dependencies to latest versions",
+      "files": ["package.json"],
+      "commands": ["npm install next@16.0.0 react@19.2.0 react-dom@19.2.0"]
+    },
+    {
+      "type": "code",
+      "description": "Convert cookies() calls to async/await pattern",
+      "files": ["app/api/auth/route.js", "app/api/user/route.js"],
+      "pattern": "cookies() → await cookies()"
+    },
+    {
+      "type": "code",
+      "description": "Convert headers() calls to async/await pattern",
+      "files": ["app/api/auth/route.js", "middleware.js"],
+      "pattern": "headers() → await headers()"
+    },
+    {
+      "type": "code",
+      "description": "Update dynamic route params to use async params prop",
+      "files": ["app/blog/[slug]/page.js", "app/product/[id]/page.js"],
+      "pattern": "params prop → await params"
+    },
+    {
+      "type": "code",
+      "description": "Update searchParams to async in page components",
+      "files": ["app/search/page.js", "app/shop/page.js"],
+      "pattern": "searchParams prop → await searchParams"
+    },
+    {
+      "type": "code",
+      "description": "Update Image component loading prop usage",
+      "files": ["components/ProductCard.js", "components/Hero.js"],
+      "pattern": "loading='lazy' is now default"
+    },
+    {
+      "type": "code",
+      "description": "Update fetch caching behavior for new defaults",
+      "files": ["lib/api.js", "app/api/data/route.js"],
+      "pattern": "Add explicit cache: 'force-cache' or cache: 'no-store'"
+    },
+    {
+      "type": "code",
+      "description": "Update server action async patterns",
+      "files": ["app/actions.js", "components/forms/ContactForm.js"],
+      "pattern": "Ensure proper async/await in server actions"
+    },
+    {
+      "type": "test",
+      "description": "Run unit tests to verify changes",
+      "files": [],
+      "commands": ["npm test"]
+    },
+    {
+      "type": "test",
+      "description": "Run Playwright E2E tests",
+      "files": [],
+      "commands": ["npx playwright test"]
+    },
+    {
+      "type": "build",
+      "description": "Verify production build succeeds",
+      "files": [],
+      "commands": ["npm run build"]
+    },
+    {
+      "type": "git",
+      "description": "Create pull request with changes",
+      "files": [],
+      "commands": ["git checkout -b upgrade/nextjs-16", "git commit -am 'Upgrade to Next.js 16'"]
+    }
+  ],
+  "breakingChanges": [
+    "cookies() is now async and must be awaited",
+    "headers() is now async and must be awaited",
+    "params prop in dynamic routes is now async",
+    "searchParams prop in pages is now async",
+    "Default fetch caching behavior changed",
+    "Image component loading='lazy' is now default",
+    "React 19 JSX runtime changes",
+    "Deprecated next/image import removed",
+    "getServerSideProps renamed in some contexts",
+    "Middleware request/response API updates",
+    "App Router metadata API changes",
+    "Streaming and Suspense boundary changes"
+  ],
+  "recommendations": [
+    "Review all API routes for async request API usage",
+    "Test dynamic routes thoroughly after params changes",
+    "Update caching strategies explicitly",
+    "Verify Image components render correctly",
+    "Run full test suite before merging"
+  ]
+}
